@@ -1,0 +1,152 @@
+OPPORTUNITY ASSIGNMENT:
+1. Overview and Intent
+This assignment is part of the selection process for an engineering opportunity.
+The goal of this project is NOT to test whether you already know web scraping, UI testing, or vector databases.
+Instead, this assignment is designed to evaluate:
+1. Communication skills: How clearly you explain your thinking, approach, and trade-offs. How well you document
+decisions, assumptions, and unknowns.
+2. Ability to leverage modern LLMs: Effective use of tools to reason, plan, debug, refactor, and generate structure.
+Combining LLMs with existing libraries rather than reinventing everything.
+3. Fearlessness in approaching non-trivial problems: This is a deliberately large, ambiguous, real-world problem. We
+care more about how you break it down than about perfection.
+4. Engineering judgment & Decision Making: Making reasonable assumptions, evaluating and selecting the right tools
+for the job, knowing when to simplify, and showing ownership over an end-to-end problem.
+You are strongly encouraged to:
+Use LLMs extensively for implementation and reasoning.
+Ask questions early and often.
+Document partial progress, dead ends, and the tools you evaluated but rejected.
+Be explicit about trade-offs and limitations.
+You are not expected to:
+Achieve perfect coverage on the first attempt.
+Avoid external tools, libraries, or AI assistance.
+If anything is unclear—technical, product-related, or scope-related—you should reach out directly for clarification. Asking good
+questions is a positive signal.
+2. Opportunity Details
+Role path: Based on the delivered result, communication quality, ownership, skill, and experience, we will choose the
+most suitable path (e.g., Internship, Associate Software Developer, Software Developer).
+Location: Remote (Internship) / In-Office (Full-Time)
+Role Selection
+The assignment outcome will help determine which role level is the best fit. Performance will be evaluated holistically, not just
+on code output. Evaluation will consider:
+Technical progress and architectural decision-making
+Ownership and initiative
+Communication quality
+Ability to work with ambiguity
+Effective use of AI tooling
+3. Assignment Overview
+Problem Statement
+Build a system that can automatically verify if a live web application conforms to its official design and functional guidelines. In
+simple terms, your system must execute the following four-step pipeline:
+1. Ingest & Parse: Read the official
+(provided as a PDF) and turn its text into structured,
+checkable rules/expectations.
+2. Extract: Visit the live WaiverPro web application at
+https://white-cliff-0bca3ed00.1.azurestaticapps.net/  and extract the actual UI elements, text
+content, and structure as a user would see them.
+Note: The internal workspace requires authentication. Use the following credentials to log in during your extraction
+process:
+• Email: admin@gmail.com
+• Password: password
+3. 
+4. Compare (The AI Agent): Run an automated agentic comparison loop that compares the Extracted live UI states,
+rendered screenshots, and page content against the Ingested PDF guidelines to identify visual, functional, content, and
+compliance mismatches. The implementation is intentionally left open-ended. An agentic workflow (e.g., extract →
+compare → verify → report) is sufficient.
+5. Report: Produce a structured report of inconsistencies, highlighting exactly where the live site deviates from the PDF,
+complete with citations to the guideline document and visual evidence (screenshots) of the mismatched UI elements.
+4. Key Technical Challenge (Very Important)
+The core difficulty of this assignment is:
+Reliably mapping unstructured, dynamic live UI states to structured guideline requirements.
+You are expected to:
+Figure out the best approach to capture meaningful UI states from a modern web application (including handling the
+login flow).
+Prove and validate coverage of the application’s key user flows.
+Track failures, retries, and missing data.
+Be explicit about what was missed (if anything).
+A partially correct but well-instrumented and well-justified system is better than a silent, incomplete one.
+5. Canonical Data Structure Expectations
+You must organize the extracted UI data and guideline rules into a canonical, comparable hierarchy. At minimum, your
+extracted data and comparison output should support:
+page_url  (e.g., /landing , /dashboard )
+component_type  (e.g., button , text_block , navigation_item )
+component_selector  (e.g., CSS selector, XPath, or structural path for reproducibility)
+actual_text_content  (what is on the live site)
+expected_text_content  (what the guidelines dictate)
+guideline_reference  (e.g., "Section 2: Accessing WaiverPro")
+discrepancy_flag  (boolean)
+discrepancy_reason  (LLM-generated explanation of the mismatch)
+screenshot_path  (file path or URL to the captured screenshot of the discrepancy)
+retrieved_at  (timestamp)
+Not all components will have text (e.g., icons). Your schema must handle missing fields gracefully.
+6. Extraction & UI State Capture Requirements
+The live application is a modern web application. You must extract the actual rendered UI states as a user would see them,
+not just the raw initial HTML payload.
+You are free to choose your own tools, libraries, and approach.
+Minimum expectations for your extraction strategy:
+Handling Dynamic Content & Auth: Your approach must capture the fully rendered state of the UI, including elements
+loaded dynamically via JavaScript, and successfully navigate the authenticated routes using the provided credentials.
+Structured Output & Evidence: Extract meaningful UI elements into a clean, structured format (JSON/JSONL). Where
+applicable, capture visual evidence (screenshots) of the UI state or specific component to support the discrepancy
+report.
+Resilience: Implement logic to handle loading states, network hiccups, and retries.
+Tool Justification (Crucial): In your documentation, you must explicitly explain why you chose your specific
+approach/tooling, what alternatives you considered, and what trade-offs you accepted.
+7. AI / Comparison Agent Requirements
+Build an AI agent that can answer questions like:
+"Does the live landing page match the official guidelines?"
+"List all UI discrepancies found on the 'My Applications' dashboard."
+"Is the support contact information on the live site correct according to the manual?"
+Agent expectations:
+Uses Retrieval-Augmented Generation (RAG) or structured LLM prompting, not hallucination.
+Returns specific guideline section citations for every claim.
+Explains why a UI element is flagged as a discrepancy.
+Includes a clear disclaimer that this is an automated compliance check, not a manual QA replacement.
+Output quality and structured reasoning matter more than UI polish.
+8. Expected Deliverables
+Submit a repository on GitHub, which should contain:
+Code
+UI extraction and DOM parsing scripts.
+Guideline parsing/indexing pipeline (e.g., extracting text from the provided PDF).
+Agent implementation (CLI or small API).
+Data
+Discovered page URLs/routes.
+Extracted UI state data (structured JSON/JSONL).
+Screenshots of flagged UI states (linked in the final report).
+Coverage/completeness report.
+Final Discrepancy Report (highlighting mismatches between the live site and the clean guidelines).
+Documentation
+README.md  with:
+Setup instructions.
+How to run each stage.
+Architectural decisions and tool selection justification.
+Known limitations.
+What you would improve next.
+9. Evaluation Criteria
+You will be evaluated on:
+1. Coverage & correctness (most important).
+2. Clarity of communication & decision-making.
+3. Use of LLMs as leverage.
+4. Problem decomposition & tool selection.
+5. Engineering hygiene (Logging, Idempotency, Error handling).
+6. Honesty about limitations.
+Perfection is not required. Clear thinking, ownership, and good judgment are.
+10. Communication & Support
+If you are blocked, unsure, or need clarification at any point:
+Reach out to Manohar (manohar@pacificarc.com / +919662859773) or Akshay (akshay@pacificarc.com /
++919036411285).
+Please contact us via Email or WhatsApp message only. Do not call.
+Ask questions and share partial progress.
+Silence is worse than asking.
+11. Final Notes
+This assignment mirrors the kind of work you would do here:
+Open-ended
+Real-world
+Ambiguous
+High leverage with AI tools
+We are less interested in how much you know today and more interested in how you learn, think, decide, and communicate.
+Good luck.
+"WaiverPro User Guidelines"
+BUILDING A DOCUMENTATION COMPLIANCE AGENT
+This opportunity is within the R&D team of Novulis, a multinational company solving challenges in state and local
+government technology. Successful candidates will be employed directly by Novulis, which handles all hiring and
+employment administration for this role.

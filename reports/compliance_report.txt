@@ -1,0 +1,6 @@
+Documentation Compliance Report
+===================================
+
+Missing Privacy section
+Missing Security section
+GDPR compliance not mentioned
